@@ -1,0 +1,64 @@
+{
+  "schema": "awesome-os-workstation-units-v2",
+  "abiMagic": "0x33564742",
+  "casLayout": "v11",
+  "mirrorPolicy": "every-node-mirrors-lower-tiers",
+  "supportedArches": ["x86_64", "aarch64", "riscv64"],
+  "units": [
+    {
+      "id": "bootstrap",
+      "tier": 0,
+      "parent": null,
+      "rebootRequired": false,
+      "summary": "v1 Netboot / Limine UEFI 1:1 CAS root (t2linux Ring-0/1 + 5 KB sectium-cloud-control-plane initramfs)",
+      "sourceRef": "repository://github.com/awesome-os/init@main/boot-uefi/uefi-appliance-image.mts",
+      "components": ["t2linux-ring0", "sectium-cloud-control-plane", "b8g-cas-netboot"]
+    },
+    {
+      "id": "unit/arch",
+      "tier": 1,
+      "parent": "bootstrap",
+      "rebootRequired": false,
+      "summary": "Architecture substrate (x86_64, aarch64/m1n1, riscv64 kernel, firmware, microcode, SIMD/ABI)",
+      "sourceRef": "repository://github.com/awesome-os/t2linux-baseline@main",
+      "components": ["kernel-modules", "firmware-microcode", "b8g-abi-v3-simd"]
+    },
+    {
+      "id": "unit/minimal",
+      "tier": 2,
+      "parent": "unit/arch",
+      "rebootRequired": false,
+      "summary": "Headless POSIX workstation (coreutils, holo-pm, sectium-es, sectium-jvm, Kitty-Ink TUI, b8g-task-manager)",
+      "sourceRef": "repository://github.com/awesome-os/rolling-base@main",
+      "components": ["coreutils", "holo-pm", "sectium-es", "sectium-jvm", "kitty-ink-tui", "b8g-task-manager"]
+    },
+    {
+      "id": "unit/minimal-graphics",
+      "tier": 3,
+      "parent": "unit/minimal",
+      "rebootRequired": false,
+      "summary": "Layer-1 Sectium Display Appliance + Sectium Canvas + DRM/KMS/Vulkan baseline + <b8g-*> desktop shells",
+      "sourceRef": "repository://github.com/awesome-os/desktop@main",
+      "components": ["sectium-fb", "sectium-canvas", "drm-kms-vulkan", "sectium-shells"]
+    },
+    {
+      "id": "unit/advanced-graphics",
+      "tier": 4,
+      "parent": "unit/minimal-graphics",
+      "rebootRequired": false,
+      "summary": "Full b8g-graphics (VisBuf+HZB+ReSTIR+3DGS) + direct local LLM/edge AI (zer0q-substrate, lumi-bert, llama.cpp, peer LoRA CAS)",
+      "sourceRef": "repository://github.com/awesome-os/agent-platform@main",
+      "components": ["b8g-graphics-visbuf-restir-3dgs", "zer0q-substrate", "lumi-bert", "llama-cpp", "peer-lora-cas"]
+    }
+  ],
+  "hardwareThresholds": {
+    "minimalGraphics": { "minRamGb": 2, "requiresGpuOrFb": true },
+    "advancedGraphics": { "minRamGb": 16, "minVramOrUnifiedGb": 6 },
+    "llmQuantizationTiers": [
+      { "tier": "FP16", "minVramOrUnifiedGb": 32 },
+      { "tier": "Q8_0", "minVramOrUnifiedGb": 16 },
+      { "tier": "Q4_K_M", "minVramOrUnifiedGb": 8 },
+      { "tier": "Q1_58_SUB1BIT", "minVramOrUnifiedGb": 4 }
+    ]
+  }
+}
