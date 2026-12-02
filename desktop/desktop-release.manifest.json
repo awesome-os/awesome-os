@@ -1,0 +1,26 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/desktop-release-v1.json",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/101",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "sourceRepo": "https://github.com/awesome-os/desktop.git",
+  "versioning": "0.0.0-<inc>+<abi12>.<ast12>.<src12>",
+  "bootDisplayPolicy": {
+    "source": "boot/boot-display-policy.mts",
+    "rules": [
+      "!exists(/sys/firmware/efi) -> tui-with-remote-hil (MBR / Legacy BIOS)",
+      "exists(/sys/firmware/efi) && (card0 || fb0) -> graphical-sectium (UEFI GOP / DRM)",
+      "exists(/sys/firmware/efi) && no card0 && no fb0 -> tui-with-remote-hil (Headless UEFI server)"
+    ],
+    "remoteHil": {
+      "sshRequired": false,
+      "localTransport": ["\\\\.\\pipe\\sectium-b8gf", "/dev/ttyS1", "AF_VSOCK"],
+      "remoteTransport": "sectium-cloud-control-plane mTLS",
+      "preNetworkRescue": "/dev/ttyS0"
+    }
+  },
+  "releaseTargets": {
+    "uefiLiveImage": "awesome-os-live-x86_64.img (< 25 MB FAT32 ESP + BOOTX64.EFI)",
+    "nativeBinaries": ["win64", "linux-x64", "linux-arm64", "macos-arm64"],
+    "wasm": ["wasm32-wasi"]
+  }
+}
