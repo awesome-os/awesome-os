@@ -1,0 +1,13 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/compiler-pins-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/91",
+  "canonicalCompilerRepo": "https://github.com/awesome-os/repositorys.git",
+  "ociStore": "E:\\awesome-os.oci",
+  "units": {
+    "b8g-cc":      { "path": "compiler/b8g-cc",                       "role": "Zero-Zig freestanding C11/PE32+/ELF64 cross-compiler" },
+    "lo-build":    { "path": "compiler/lo-build/lo-build.manifest.mts","role": "5-OS BlastTriplet OCI-cached builder" },
+    "holo-ffi":    { "path": "interface/stealify-lang/c-template.mts", "role": "In-RAM C11 template & ABI emitter (b8g-lo-abi.h)" },
+    "holo-pm":     { "path": "interface/stealify-lang/stack-resolver.mts", "role": "Lookup-first LOCAL-HIT -> REMOTE-HIT -> COMPILED-INGEST CAS resolver" }
+  }
+}

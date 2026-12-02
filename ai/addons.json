@@ -1,0 +1,11 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/declarative-addons-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "extractedBy": "https://github.com/awesome-os/awesome-os/issues/93",
+  "policy": "weights-in-lfs-and-oci-only",
+  "addons": [
+    { "id": "ai-colibri",   "repo": "https://github.com/awesome-os/ai-colibri.git",   "branch": "main", "optional": true },
+    { "id": "ai-llama-cpp", "repo": "https://github.com/awesome-os/ai-llama-cpp.git", "branch": "main", "optional": true },
+    { "id": "ai-vllm",      "repo": "https://github.com/awesome-os/ai-vllm.git",      "branch": "main", "optional": true }
+  ]
+}
