@@ -1,0 +1,25 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/b8g-build-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/92",
+  "versioning": "0.0.0-<inc>+<abi12>.<ast12>.<src12>",
+  "ociStore": "E:\\awesome-os.oci",
+  "planetaryRegistry": "ghcr.io/awesome-os/awesome-oci",
+  "dagEngine": {
+    "cli": "b8g-build/src/dag-build-cli.mts",
+    "executor": "b8g-build/src/dag-executor.mts",
+    "sectiumDag": "b8g-build/src/sectium-minimal-dag.mts",
+    "holoMappings": [
+      "compiler/holo-compiler/src/cyclic-builder.mts",
+      "compiler/holo-compiler/src/sub-tu-splicer.mts",
+      "compiler/holo-compiler/src/holo-projections.mts",
+      "compiler/holo-compiler/src/holo-pm-install.mts"
+    ]
+  },
+  "canonicalReleaseGates": {
+    "compiler": "awesome-os/repositorys:compiler/lo-build/lo-build.manifest.mts",
+    "display": "awesome-os/repositorys:distributions/awesome-os/awesome-os-boot.mts --verify-fb",
+    "uefiImage": "awesome-os/repositorys:distributions/awesome-os/awesome-os-iso.mts --build",
+    "specifierProtocol": "awesome-os/repositorys:interface/stealify-lang/specifier-protocol.mts"
+  }
+}
