@@ -1,8 +1,6 @@
 name: CI — AwesomeOS Monorepo (Verified Boot, Holo-Linux 7.3.6, UEFI Splash & Holo-FFI)
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
