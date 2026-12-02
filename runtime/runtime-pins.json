@@ -1,0 +1,15 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/runtime-pins-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/96",
+  "versioning": "0.0.0-<inc>+<abi12>.<ast12>.<src12>",
+  "canonicalRuntimeRepo": "https://github.com/stealify/stealify.git",
+  "canonicalLangRepo": "https://github.com/stealify/lang.git",
+  "ociRegistry": "ghcr.io/awesome-os/awesome-oci",
+  "runtimes": [
+    { "id": "b8g-runtime", "abiMagic": "0x33564742", "arena": "B8G_ARENA_V1" },
+    { "id": "sectium-cp",  "role": "5 KB C11 central discovery initramfs" },
+    { "id": "sectium-es",  "role": "ECMAScript / Stealify runtime (dup_v8=0 B)" },
+    { "id": "sectium-jvm", "role": "WASI + Tier-2 AOT JVM runtime" }
+  ]
+}

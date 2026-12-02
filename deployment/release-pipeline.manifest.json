@@ -1,0 +1,20 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/release-pipeline-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/97",
+  "versioning": "0.0.0-<inc>+<abi12>.<ast12>.<src12>",
+  "deliveryHubs": {
+    "deployment": "https://github.com/awesome-os/deployment.git",
+    "installer":  "https://github.com/awesome-os/installer.git",
+    "winOmarchy": "https://github.com/awesome-os/win-omarchy.git",
+    "casNetboot": "https://github.com/awesome-os/cas-netboot.git",
+    "containers": "https://github.com/dockerimages/awesome-os.git",
+    "hooks":      "https://github.com/awesome-os/github-hooks.git",
+    "runner":     "https://github.com/awesome-os/github-runner.git"
+  },
+  "registryIndex": {
+    "ociRegistry": "ghcr.io/awesome-os/awesome-oci",
+    "top10Lock":   "awesome-os/repositorys:distributions/rolling-base/registry-top10.lock.json",
+    "projectors":  "awesome-os/repositorys:distributions/rolling-base/legacy-registry-projectors.mts"
+  }
+}

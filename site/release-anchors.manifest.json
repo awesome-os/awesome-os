@@ -1,0 +1,18 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/release-anchors-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/98",
+  "orgBoundaries": {
+    "devtools":   "https://github.com/awesome-os/devtools.git",
+    "chromium":   "https://github.com/awesome-os/chromium-baseline.git",
+    "wordpress":  "https://github.com/awesome-os/wordpress-ecosystem.git",
+    "webAnchor":  "https://github.com/awesome-os/awesome-os.github.io.git",
+    "runtime":    "https://github.com/stealify/stealify.git",
+    "lang":       "https://github.com/stealify/lang.git",
+    "containers": "https://github.com/dockerimages/awesome-os.git"
+  },
+  "retainedLocal": {
+    "webShell": "site/awesomeos-shell.html",
+    "security": "security/"
+  }
+}

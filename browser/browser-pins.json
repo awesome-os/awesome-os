@@ -1,0 +1,11 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/browser-pins-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/96",
+  "versioning": "0.0.0-<inc>+<abi12>.<ast12>.<src12>",
+  "browsers": {
+    "sectium-browser": { "repo": "https://github.com/awesome-os/chromium-baseline.git", "shellId": 4, "zeroElectron": true },
+    "firefox":         { "profile": "browser/firefox/firefox-v11-profile.json", "sharedLibs": 24, "zeroTelemetry": true },
+    "ladybird":        { "path": "browser/ladybird", "optional": true }
+  }
+}
