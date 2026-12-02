@@ -1,0 +1,18 @@
+{
+  "$schema": "https://awesome-os.github.io/schemas/os-release-v1.json",
+  "epic": "https://github.com/awesome-os/awesome-os/issues/89",
+  "issue": "https://github.com/awesome-os/awesome-os/issues/90",
+  "versioning": "blast-triplet",
+  "init": "lo-pid1+sectium-fb",
+  "bootModes": ["virtio-gpu", "uefi-gop", "vesa", "headless"],
+  "artifacts": {
+    "display": "distributions/awesome-os/awesome-os-boot.mts (20.0 KB zero-libc sectium-fb + /dev/ptmx PTY)",
+    "uefiImage": "distributions/awesome-os/awesome-os-iso.mts (24.00 MB FAT32 ESP + 31.0 KB BOOTX64.EFI)",
+    "kernelConfig": "os/kernel/awesome-os-7.3.config",
+    "netboot": "https://github.com/awesome-os/cas-netboot.git",
+    "rollingBase": "https://github.com/awesome-os/rolling-base.git"
+  },
+  "projectors": {
+    "dpkg": "os/projectors/dpkg/apt-dpkg-projector.mts"
+  }
+}
