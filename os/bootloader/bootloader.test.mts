@@ -30,12 +30,9 @@ describe('awesome-os/bootloader (Limine, systemd-boot, iPXE, UEFI GOP Splash)', 
     assert.ok(cfg.includes('vt.global_cursor_default=0'));
   });
 
-  it('ships systemd-boot dual-slot entries and iPXE stateless netboot', () => {
-    const loader = fs.readFileSync(path.join(import.meta.dirname, 'systemd-boot/loader.conf'), 'utf8');
-    const slotA = fs.readFileSync(path.join(import.meta.dirname, 'systemd-boot/entries/awesome-os-slot-a.conf'), 'utf8');
+  it('ships iPXE stateless netboot and enforces zero systemd-boot bloat', () => {
     const ipxe = fs.readFileSync(path.join(import.meta.dirname, 'ipxe/boot.ipxe'), 'utf8');
-    assert.ok(loader.includes('default awesome-os-slot-a.conf'));
-    assert.ok(slotA.includes('b8g.abi=v3 scx_holo=1'));
     assert.ok(ipxe.includes('vmlinuz-7.3.6-x86_64'));
+    assert.equal(fs.existsSync(path.join(import.meta.dirname, 'systemd-boot')), false, 'systemd-boot removed per zero-systemd mandate');
   });
 });
