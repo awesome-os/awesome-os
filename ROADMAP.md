@@ -48,9 +48,9 @@
 
 ### Phase 2 — Real Runtime Collapse *(Current Frontier)*
 - [ ] **Lockstep `//content:content` Build:** Compile the real `//content:content` library behind `sectium_content_abi.h` reusing our verified `v0.1.0` `libskia.so` + `libwebgpu_dawn.so` (flipping `content_backend_loader` to `isNativeBrowser: true`).
-- [ ] **Tier-2 Unbridged Browser Profiles:** Wire `StoragePort` profile snapshots ↔ ephemeral RAM dirs (`tmpfs`) so persistent `StorageProfile` state requires zero permanent host disk paths.
-- [ ] **Hardware Video Codec Activation:** Attach real Linux VAAPI/FFmpeg, Windows Media Foundation, and macOS VideoToolbox backends behind `UGDF/1.0` `ugdf_video_codec.h` (flipping `isHardwareCodec: true`).
-- [ ] **End-to-End Remote Display Wiring:** Connect `UGDF` `FrameCreditPacer` + `PriorityChunkScheduler` + `osmium-input` `geometryGen`/`ScrollPhase` + `sectium-device` lazy clipboard promises into live `SectiumSurface` streams.
+- [x] **Tier-2 Unbridged Browser Profiles:** `cap-chromium-content` `src/profile-snapshot.mts` (`81cafe3`, `16/16` pass, CI & Triplet Release `success`) — deterministic Web Crypto SHA-256 `StoragePort` snapshots with fail-closed tamper detection and ephemeral refusal.
+- [ ] **Hardware Video Codec Activation:** Read-only session probe landed in `UGDF` `ugdf_video_codec_loader.c` (`df42e58`, `17/17` pass, `MFStartup`/`MFShutdown` **`0x00000000`** on Windows + `avcodec_version()` on Linux, CI & Triplet Release `success`); live HW MFT/VAAPI/VideoToolbox decoder session still pending (`isHardwareCodec: false`).
+- [x] **End-to-End Remote Display Bridge:** `Osmium` `sectium-device/remote-session.mts` (`4a751f3`, `18/18` pass, CI & Triplet Release `success`) — wires `InputRouter` (`geometryGen` + `ScrollPhase` + `hidEventToSectiumInput`), `ClipboardOfferTracker`, and structural `FramePacerLike`.
 
 ### Phase 3 — Full Legacy Promotion *(Long-Term)*
 - [ ] **Complete `submodules/github.com/...` Triplet Map:** Track every promoted repo in `awesome-os/awesome-os` by exact `<org>/<repo>-<semver-triplet>` (using `160000` gitlinks for SHA-1 repos and `.json` refs for SHA-256 repos like `UGDF`).
