@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/awesome-os/UGDF.git",
+  "triplet": "0.0.0-t60bf55eb.a324f024.408cf188.0",
+  "objectFormat": "sha256",
+  "commit": "765c82e821c712ac863569f799c87ffe63c600d80824b7240cc740d0c9835024",
+  "releaseUrl": "https://github.com/awesome-os/UGDF/releases/tag/v0.0.0-t60bf55eb.a324f024.408cf188.0",
+  "note": "Stored as JSON ref because awesome-os/awesome-os uses SHA-1 gitlinks (40 hex) while awesome-os/UGDF uses SHA-256 OIDs (64 hex)."
+}
