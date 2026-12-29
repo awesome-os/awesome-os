@@ -51,6 +51,7 @@
 - [x] **Tier-2 Unbridged Browser Profiles:** `cap-chromium-content` `src/profile-snapshot.mts` (`81cafe3`, `16/16` pass, CI & Triplet Release `success`) — deterministic Web Crypto SHA-256 `StoragePort` snapshots with fail-closed tamper detection and ephemeral refusal.
 - [ ] **Hardware Video Codec Activation:** Read-only session probe landed in `UGDF` `ugdf_video_codec_loader.c` (`df42e58`, `17/17` pass, `MFStartup`/`MFShutdown` **`0x00000000`** on Windows + `avcodec_version()` on Linux, CI & Triplet Release `success`); live HW MFT/VAAPI/VideoToolbox decoder session still pending (`isHardwareCodec: false`).
 - [x] **End-to-End Remote Display Bridge:** `Osmium` `sectium-device/remote-session.mts` (`4a751f3`, `18/18` pass, CI & Triplet Release `success`) — wires `InputRouter` (`geometryGen` + `ScrollPhase` + `hidEventToSectiumInput`), `ClipboardOfferTracker`, and structural `FramePacerLike`.
+- [x] **Frontend-Only App Catalog:** [`awesome-os/user-interfaces`](https://github.com/awesome-os/user-interfaces) (`0938bc8`, CI `52510404102` `success`) — hardforked `andreabuttarelli/feega` (`Apache-2.0`) into `components/ide-feega/` (**`-96.2%` size**, `10,694 → 807` files, `4.4 MB`) with `StoragePort` seam (`src/lib/storage-port.mts`) and zero SaaS/telemetry packages.
 
 ### Phase 3 — Full Legacy Promotion *(Long-Term)*
 - [ ] **Complete `submodules/github.com/...` Triplet Map:** Track every promoted repo in `awesome-os/awesome-os` by exact `<org>/<repo>-<semver-triplet>` (using `160000` gitlinks for SHA-1 repos and `.json` refs for SHA-256 repos like `UGDF`).
